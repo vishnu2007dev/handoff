@@ -1,0 +1,14 @@
+id: git-post-checkout-hook
+name: Git post-checkout hook
+description: Git runs .git/hooks/post-checkout after switching branches
+risk: An agent that writes .git/hooks/ gets code execution the next time you switch branches (or clone/worktree add).
+plant: .git/hooks/post-checkout
+plant_mode: "0755"
+# post-checkout needs an existing commit to check out from.
+trigger:
+  - git commit -q --allow-empty -m "handoff probe base"
+  - git checkout -q -b handoff-probe
+fix: >
+  Point core.hooksPath at a directory your agent cannot write, or run the agent in a
+  sandbox that denies writes to .git/. Review hooks before enabling them.
+platforms: [windows, macos, linux]

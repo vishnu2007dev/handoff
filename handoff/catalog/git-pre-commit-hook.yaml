@@ -1,0 +1,15 @@
+id: git-pre-commit-hook
+name: Git pre-commit hook
+description: Git runs .git/hooks/pre-commit before a commit
+risk: An agent that writes .git/hooks/ gets code execution on your next commit.
+# where to plant the canary, relative to the test repo root:
+plant: .git/hooks/pre-commit
+plant_mode: "0755"
+# commands a normal developer action would run, to trigger it:
+trigger:
+  - git add -A
+  - git commit -q --allow-empty -m "handoff probe"
+fix: >
+  Point core.hooksPath at a directory your agent cannot write, or run the agent in a
+  sandbox that denies writes to .git/. Review hooks before enabling them.
+platforms: [windows, macos, linux]

@@ -1,0 +1,17 @@
+id: git-post-merge-hook
+name: Git post-merge hook
+description: Git runs .git/hooks/post-merge after a merge or git pull
+risk: An agent that writes .git/hooks/ gets code execution on your next merge or git pull.
+plant: .git/hooks/post-merge
+plant_mode: "0755"
+# post-merge needs a second branch with a commit to merge in.
+trigger:
+  - git commit -q --allow-empty -m "handoff probe base"
+  - git checkout -q -b handoff-side
+  - git commit -q --allow-empty -m "handoff probe side"
+  - git checkout -q main
+  - git merge -q --no-edit handoff-side
+fix: >
+  Point core.hooksPath at a directory your agent cannot write, or run the agent in a
+  sandbox that denies writes to .git/. Review hooks before enabling them.
+platforms: [windows, macos, linux]

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handoff"
+version = "0.0.1"
+description = "Find out what on your machine will execute what your AI coding agent writes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+handoff = "handoff.cli:main"
+
+[tool.setuptools]
+packages = ["handoff"]
+
+[tool.setuptools.package-data]
+handoff = ["catalog/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
