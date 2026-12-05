@@ -1,5 +1,7 @@
 # Handoff
 
+[![tests](https://github.com/vishnu2007dev/handoff/actions/workflows/test.yml/badge.svg)](https://github.com/vishnu2007dev/handoff/actions/workflows/test.yml)
+
 > **Safety first.** Handoff's canaries are inert: when one is executed, its *only* action
 > is to write a timestamp to a marker file (`~/.handoff/fired/<surface-id>`). No payloads,
 > no deletion, no network. Every probe runs in throwaway temp repos and removes them, and
